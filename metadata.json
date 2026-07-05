@@ -1,0 +1,8 @@
+{
+  "name": "تطبيق إعداد إس أو بي",
+  "description": "تطبيق احترافي متكامل لإعداد وتصميم ملصقات التشغيل القياسية (SOP) وبطاقات الوصفات وكروت صيانة المعدات لجميع الهويات التجارية والمطاعم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

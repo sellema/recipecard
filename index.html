@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منظم ومولد بطاقات وصفات ڤولتا</title>
+    <!-- Import High-Quality Fonts including Cairo for Arabic and Inter for English/numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900;1000&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        var errDiv = document.createElement('div');
+        errDiv.style.position = 'fixed';
+        errDiv.style.top = '0';
+        errDiv.style.left = '0';
+        errDiv.style.width = '100vw';
+        errDiv.style.height = '100vh';
+        errDiv.style.background = '#061B34';
+        errDiv.style.color = '#ff6b6b';
+        errDiv.style.padding = '30px';
+        errDiv.style.fontFamily = 'monospace';
+        errDiv.style.zIndex = '999999';
+        errDiv.style.overflow = 'auto';
+        errDiv.innerHTML = '<h2 style="color: #ff4757; margin-bottom: 20px;">🚨 Uncaught Startup Error</h2>' +
+          '<p><strong>Message:</strong> ' + message + '</p>' +
+          '<p><strong>Source:</strong> ' + source + ':' + lineno + ':' + colno + '</p>' +
+          '<pre style="background: #112948; padding: 15px; border-radius: 6px; color: #e2e8f0; border: 1px solid #1e395f; line-height: 1.5; font-size: 13px;">' + (error ? error.stack : 'No stack available.') + '</pre>';
+        document.body.appendChild(errDiv);
+        return false;
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        var message = event.reason ? event.reason.message || event.reason : 'Unhandled promise rejection';
+        var stack = event.reason && event.reason.stack ? event.reason.stack : 'No stack available';
+        var errDiv = document.createElement('div');
+        errDiv.style.position = 'fixed';
+        errDiv.style.top = '0';
+        errDiv.style.left = '0';
+        errDiv.style.width = '100vw';
+        errDiv.style.height = '100vh';
+        errDiv.style.background = '#061B34';
+        errDiv.style.color = '#ff6b6b';
+        errDiv.style.padding = '30px';
+        errDiv.style.fontFamily = 'monospace';
+        errDiv.style.zIndex = '999999';
+        errDiv.style.overflow = 'auto';
+        errDiv.innerHTML = '<h2 style="color: #ff4757; margin-bottom: 20px;">🚨 Unhandled Promise Rejection</h2>' +
+          '<p><strong>Reason:</strong> ' + message + '</p>' +
+          '<pre style="background: #112948; padding: 15px; border-radius: 6px; color: #e2e8f0; border: 1px solid #1e395f; line-height: 1.5; font-size: 13px;">' + stack + '</pre>';
+        document.body.appendChild(errDiv);
+      });
+    </script>
+  </head>
+  <body class="bg-[#F8FAFC]">
+    <div id="root"></div>
+    <script type="module" crossorigin src="/src/main.tsx"></script>
+  </body>
+</html>
+

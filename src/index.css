@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-cairo: "Cairo", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-arial: "Arial", sans-serif;
+}
+
+/* Custom Scrollbar Styling for a gorgeous interface experience */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print Settings to disable browser frames and margins and force background exact colors */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  [id^="sop-print-card-"],
+  [id^="sop-print-card-"] *,
+  .recipe-card-viewport,
+  .recipe-card-viewport * {
+    visibility: visible;
+  }
+
+  [id^="sop-print-card-"],
+  .recipe-card-viewport {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 4.5mm !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: 210mm !important;
+    max-height: 297mm !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
+
+/* Zoom Container adjustments for smooth Scaling */
+.zoom-wrapper {
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+/* Pulse Glow Effects */
+@keyframes gold-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-gold-pulse {
+  animation: gold-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Precise CSS rules for hidden-capture-card rendering & html2canvas compatibility */
+#hidden-capture-card {
+  position: relative !important;
+  display: block !important;
+  background-color: #061B34 !important; /* Set standard background directly */
+  overflow: hidden !important;           /* Contain everything within the main card bounds */
+  box-sizing: border-box !important;
+}
+
+#hidden-capture-card .recipe-card-viewport {
+  position: relative !important;
+  overflow: hidden !important;           /* Strict overflow containment to avoid any text/box fragments sticking out */
+  display: block !important;
+  box-sizing: border-box !important;
+}
+
+/* Guarantee absolute/relative positions on all descendant overlays and layout structures inside the capture station */
+#hidden-capture-card div,
+#hidden-capture-card header,
+#hidden-capture-card section,
+#hidden-capture-card footer {
+  box-sizing: border-box !important;
+}
+
+/* Force stability by disabling all real-time transitions & animations during capture sequences */
+#silent-capture-station *,
+#silent-capture-station *:before,
+#silent-capture-station *:after {
+  animation: none !important;
+  transition: none !important;
+}
+
+
